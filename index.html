@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>MobileMart — Mobile Accessories Marketplace</title>
+  <meta name="description" content="MobileMart — buy and sell mobile accessories: cases, chargers, cables, headphones and more." />
+
+  <style>
+    :root{
+      --bg:#0f1724; --card:#0b1220; --muted:#94a3b8; --accent:#06b6d4; --glass: rgba(255,255,255,0.04);
+      --radius:12px; --maxw:1200px;
+      --gap:18px;
+      color-scheme: dark;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%; margin:0; background:linear-gradient(180deg,#041025 0%, #071428 60%); color:#e6eef6}
+    .wrap{max-width:var(--maxw); margin:28px auto; padding:20px}
+
+    /* Header */
+    header{display:flex;align-items:center;gap:16px; justify-content:space-between}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#7c3aed);display:flex;align-items:center;justify-content:center;font-weight:700}
+    .title{font-size:18px;font-weight:600}
+
+    nav{display:flex;gap:12px;align-items:center}
+    nav a{color:var(--muted);text-decoration:none;font-size:14px;padding:8px;border-radius:8px}
+    nav a:hover{color:#fff;background:var(--glass)}
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1fr 360px;gap:24px;margin-top:22px}
+    .hero-card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); padding:26px;border-radius:16px;box-shadow:0 6px 24px rgba(2,6,23,0.6)}
+    .hero h1{margin:0;font-size:28px}
+    .hero p{color:var(--muted);margin:10px 0 18px}
+
+    .searchbar{display:flex;gap:8px}
+    .searchbar input{flex:1;padding:12px 14px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit}
+    .btn{background:var(--accent);border:none;color:#04202a;padding:10px 14px;border-radius:10px;font-weight:600;cursor:pointer}
+
+    .stats{display:flex;gap:12px;margin-top:14px}
+    .stat{background:var(--glass);padding:10px 12px;border-radius:10px;font-size:13px}
+
+    /* Sidebar */
+    .filters{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); padding:18px;border-radius:12px}
+    .filters h3{margin:0 0 10px}
+    .categories{display:flex;flex-direction:column;gap:8px}
+    .cat{padding:8px;border-radius:8px;font-size:14px;color:var(--muted);cursor:pointer}
+    .cat:hover{background:var(--glass);color:#fff}
+
+    /* Product grid */
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:var(--gap);margin-top:22px}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:12px;border-radius:14px;border:1px solid rgba(255,255,255,0.03);display:flex;flex-direction:column;gap:10px}
+    .thumb{height:150px;border-radius:10px;background:#081226;display:flex;align-items:center;justify-content:center;font-weight:600;color:var(--muted)}
+    .pname{font-weight:600}
+    .price{font-weight:700;color:var(--accent)}
+    .actions{display:flex;gap:8px}
+    .btn-ghost{background:transparent;border:1px solid rgba(255,255,255,0.04);padding:8px;border-radius:8px;color:var(--muted);cursor:pointer}
+    .tag{font-size:12px;padding:6px 8px;background:rgba(255,255,255,0.02);border-radius:999px;color:var(--muted)}
+
+    /* Cart */
+    .cart-btn{position:fixed;right:22px;bottom:22px;background:linear-gradient(135deg,var(--accent),#7c3aed);border:none;color:#00131a;padding:12px 14px;border-radius:999px;box-shadow:0 12px 30px rgba(6,182,212,0.12);cursor:pointer}
+    .cart-drawer{position:fixed;right:18px;bottom:80px;width:360px;max-height:70vh;background:#04111a;border-radius:12px;padding:14px;box-shadow:0 10px 40px rgba(0,0,0,0.6);overflow:auto;border:1px solid rgba(255,255,255,0.03);display:none}
+    .cart-item{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px dashed rgba(255,255,255,0.02)}
+
+    /* Footer */
+    footer{margin-top:28px;padding:18px;border-radius:12px;background:transparent;color:var(--muted);display:flex;justify-content:space-between;align-items:center}
+
+    /* Responsive */
+    @media (max-width:900px){
+      .hero{grid-template-columns:1fr}
+      .filters{display:flex;gap:8px;overflow:auto}
+      .wrap{padding:14px}
+    }
+
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo">MM</div>
+        <div>
+          <div class="title">MobileMart</div>
+          <div style="font-size:12px;color:var(--muted)">Best accessories — fair prices</div>
+        </div>
+      </div>
+
+      <nav>
+        <a href="#">Home</a>
+        <a href="#products">Products</a>
+        <a href="#sell">Sell</a>
+        <a href="#contact">Contact</a>
+        <button id="openCart" class="btn" title="Open cart">Cart (0)</button>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="hero-card">
+        <h1>Find the perfect mobile accessory</h1>
+        <p>Cases, chargers, cables, earbuds — discover trending items and local sellers in one place.</p>
+
+        <div class="searchbar">
+          <input id="search" placeholder="Search for cases, chargers, earbuds..." />
+          <button id="searchBtn" class="btn">Search</button>
+        </div>
+
+        <div class="stats">
+          <div class="stat">⭐ Trusted sellers</div>
+          <div class="stat">🚚 Fast local pickup</div>
+          <div class="stat">💳 Secure payments</div>
+        </div>
+
+        <div style="margin-top:18px;display:flex;gap:10px;align-items:center">
+          <div style="font-size:13px;color:var(--muted)">Browse by:</div>
+          <div class="tag">Cases</div>
+          <div class="tag">Chargers</div>
+          <div class="tag">Earbuds</div>
+        </div>
+      </div>
+
+      <aside class="filters">
+        <h3>Filter & Categories</h3>
+        <div class="categories" id="categories">
+          <div class="cat" data-cat="all">All</div>
+          <div class="cat" data-cat="cases">Phone Cases</div>
+          <div class="cat" data-cat="chargers">Chargers & Cables</div>
+          <div class="cat" data-cat="audio">Audio</div>
+          <div class="cat" data-cat="screen">Screen Protectors</div>
+        </div>
+
+        <h3 style="margin-top:12px">Price</h3>
+        <div style="display:flex;gap:8px">
+          <input id="minPrice" placeholder="Min" style="flex:1;padding:8px;border-radius:8px;background:transparent;border:1px solid rgba(255,255,255,0.03)" />
+          <input id="maxPrice" placeholder="Max" style="flex:1;padding:8px;border-radius:8px;background:transparent;border:1px solid rgba(255,255,255,0.03)" />
+        </div>
+        <button id="applyFilter" class="btn" style="margin-top:10px">Apply</button>
+      </aside>
+    </section>
+
+    <main>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:18px">
+        <h2 id="products">Popular Products</h2>
+        <div style="color:var(--muted);font-size:14px">Showing <span id="count">0</span> items</div>
+      </div>
+
+      <div class="grid" id="productGrid"></div>
+
+      <button id="loadMore" class="btn" style="margin-top:16px">Load more</button>
+    </main>
+
+    <footer>
+      <div>© <span id="year"></span> MobileMart — Built for buyers & sellers</div>
+      <div style="font-size:13px;color:var(--muted)">Contact: support@mobilemart.example</div>
+    </footer>
+  </div>
+
+  <button id="cartFab" class="cart-btn">🛒</button>
+  <div id="cartDrawer" class="cart-drawer" aria-hidden="true">
+    <h3>Your Cart</h3>
+    <div id="cartItems"></div>
+    <div style="margin-top:12px;display:flex;justify-content:space-between;align-items:center">
+      <div style="font-weight:700">Total: <span id="total">$0.00</span></div>
+      <button id="checkout" class="btn">Checkout</button>
+    </div>
+  </div>
+
+  <template id="productTpl">
+    <div class="card">
+      <div class="thumb">IMAGE</div>
+      <div>
+        <div class="pname">Product name</div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px">
+          <div class="price">$0.00</div>
+          <div style="font-size:12px;color:var(--muted)">Seller</div>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="btn" data-action="buy">Buy</button>
+        <button class="btn-ghost" data-action="fav">❤</button>
+      </div>
+    </div>
+  </template>
+
+  <script>
+    // Sample product data (replace with real data from backend)
+    const PRODUCTS = [
+      {id:1,name:'Slim Silicone Case (iPhone)',category:'cases',price:9.99,seller:'TechStore'},
+      {id:2,name:'Fast USB-C Charger 30W',category:'chargers',price:14.5,seller:'ChargeHub'},
+      {id:3,name:'Braided USB-C Cable 2m',category:'chargers',price:6.25,seller:'CableKing'},
+      {id:4,name:'True Wireless Earbuds',category:'audio',price:29.99,seller:'SoundLab'},
+      {id:5,name:'Tempered Glass Screen Protector',category:'screen',price:4.99,seller:'ShieldCo'},
+      {id:6,name:'Leather Wallet Case',category:'cases',price:19.5,seller:'Crafted'},
+      {id:7,name:'MagSafe Compatible Charger',category:'chargers',price:39.99,seller:'Magix'},
+      {id:8,name:'In-ear Headphones (Wired)',category:'audio',price:8.75,seller:'AudioBox'}
+    ];
+
+    // App state
+    let state = {products:PRODUCTS.slice(), cart:[],visible:8};
+
+    const productGrid = document.getElementById('productGrid');
+    const countEl = document.getElementById('count');
+    const yearEl = document.getElementById('year');
+    const cartFab = document.getElementById('cartFab');
+    const cartDrawer = document.getElementById('cartDrawer');
+    const cartItemsEl = document.getElementById('cartItems');
+    const totalEl = document.getElementById('total');
+    const openCartBtn = document.getElementById('openCart');
+
+    function formatPrice(n){ return '$' + n.toFixed(2); }
+
+    function renderProducts(list){
+      productGrid.innerHTML = '';
+      const tpl = document.getElementById('productTpl');
+      list.slice(0,state.visible).forEach(p => {
+        const node = tpl.content.cloneNode(true);
+        node.querySelector('.thumb').textContent = p.name.split(' ')[0];
+        node.querySelector('.pname').textContent = p.name;
+        node.querySelector('.price').textContent = formatPrice(p.price);
+        node.querySelector('[data-action="buy"]').addEventListener('click',()=> addToCart(p));
+        productGrid.appendChild(node);
+      });
+      countEl.textContent = list.length;
+    }
+
+    function addToCart(product){
+      const found = state.cart.find(i=>i.id===product.id);
+      if(found) found.qty += 1; else state.cart.push({...product,qty:1});
+      syncCartUI();
+    }
+
+    function syncCartUI(){
+      cartItemsEl.innerHTML = '';
+      let tot = 0;
+      state.cart.forEach(item => {
+        tot += item.price * item.qty;
+        const div = document.createElement('div');
+        div.className = 'cart-item';
+        div.innerHTML = `<div style="flex:1"><div style="font-weight:700">${item.name}</div><div style="color:var(--muted);font-size:13px">${item.seller}</div></div><div style="text-align:right"><div>${formatPrice(item.price)}</div><div style="font-size:13px;color:var(--muted)">Qty: ${item.qty}</div></div>`;
+        cartItemsEl.appendChild(div);
+      });
+      totalEl.textContent = formatPrice(tot);
+      openCartBtn.textContent = `Cart (${state.cart.reduce((s,i)=>s+i.qty,0)})`;
+      cartFab.textContent = `🛒 (${state.cart.reduce((s,i)=>s+i.qty,0)})`;
+    }
+
+    // Filters and search
+    document.getElementById('categories').addEventListener('click', (e)=>{
+      if(!e.target.dataset.cat) return;
+      const cat = e.target.dataset.cat;
+      const filtered = cat === 'all' ? PRODUCTS : PRODUCTS.filter(p=>p.category===cat);
+      state.products = filtered;
+      state.visible = 8;
+      renderProducts(state.products);
+    });
+
+    document.getElementById('applyFilter').addEventListener('click',()=>{
+      const min = parseFloat(document.getElementById('minPrice').value) || 0;
+      const max = parseFloat(document.getElementById('maxPrice').value) || Infinity;
+      state.products = PRODUCTS.filter(p=>p.price>=min && p.price<=max);
+      state.visible = 8;
+      renderProducts(state.products);
+    });
+
+    document.getElementById('searchBtn').addEventListener('click', ()=>{
+      const q = document.getElementById('search').value.trim().toLowerCase();
+      state.products = PRODUCTS.filter(p=>p.name.toLowerCase().includes(q));
+      state.visible = 8;
+      renderProducts(state.products);
+    });
+
+    document.getElementById('loadMore').addEventListener('click', ()=>{
+      state.visible += 8; renderProducts(state.products);
+    });
+
+    // Cart drawer toggles
+    cartFab.addEventListener('click', ()=>{ cartDrawer.style.display = cartDrawer.style.display === 'block' ? 'none' : 'block'; });
+    openCartBtn.addEventListener('click', ()=>{ cartDrawer.style.display = 'block'; });
+
+    document.getElementById('checkout').addEventListener('click', ()=>{
+      if(state.cart.length === 0){ alert('Your cart is empty!'); return; }
+      alert('Checkout — This demo does not process payments. Integrate your payment gateway here.');
+    });
+
+    // Initialize
+    yearEl.textContent = new Date().getFullYear();
+    renderProducts(state.products);
+    syncCartUI();
+  </script>
+</body>
+</html>
